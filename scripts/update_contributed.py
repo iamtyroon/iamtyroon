@@ -1,10 +1,10 @@
-"""Regenerate the contributed-repos table in README.md from the GitHub API.
+"""Regenerate the merged pull requests table in README.md from the GitHub API.
 
-Queries issues and pull requests authored by USERNAME, ranks repositories by
-how many contributions landed in each, and rewrites the region between the
+Finds merged pull requests by USERNAME in other people's public repositories,
+ranks the repositories by merged count, and rewrites the region between the
 CONTRIBUTED markers in README.md.
 
-Runs on GitHub Actions (monthly) and can also be run locally:
+Runs on GitHub Actions (weekly) and can also be run locally:
     python scripts/update_contributed.py
 
 Exit codes:
@@ -21,8 +21,7 @@ import urllib.parse
 import urllib.request
 
 USERNAME = os.environ.get("GH_USERNAME", "iamtyroon")
-MAX_ROWS = 6
-READ_REPO = "iamtyroon/iamtyroon"
+MAX_ROWS = 10
 
 MARKER_START = "<!-- CONTRIBUTED:START -->"
 MARKER_END = "<!-- CONTRIBUTED:END -->"
@@ -56,50 +55,62 @@ def request(path, params=None):
         raise SystemExit(f"Network failure on {path}: {exc.reason}") from exc
 
 
-def tally_contributions():
-    """Return {full_name: contribution_count} for issues + PRs authored by USERNAME."""
-    counts = {}
-
-    for kind in ("issue", "pr"):
-        payload = request(
-            "/search/issues",
-            {
-                "q": f"author:{USERNAME} type:{kind}",
-                "per_page": 100,
-                "sort": "updated",
-            },
-        )
-        for item in payload.get("items", []):
-            full_name = item.get("repository_url", "").rsplit("/", 2)[-2:]
-            if len(full_name) != 2:
-                continue
-            repo = "/".join(full_name)
-            # The profile repo itself is metadata, not a contribution.
-            if repo.lower() == READ_REPO.lower():
-                continue
-            counts[repo] = counts.get(repo, 0) + 1
-
-    return counts
+def merged_prs():
+    """Return {full_name: [pull request, ...]}, newest merge first."""
+    # is:public matters: the token can also see private repositories, and
+    # their names and PR titles must not end up in a public README.
+    # shortcut: reads the newest-updated 100 PRs; page through when there are more.
+    payload = request(
+        "/search/issues",
+        {
+            "q": f"author:{USERNAME} type:pr is:merged is:public -user:{USERNAME}",
+            "per_page": 100,
+            "sort": "updated",
+        },
+    )
+    items = sorted(
+        payload.get("items", []), key=lambda i: i["closed_at"], reverse=True
+    )
+    repos = {}
+    for item in items:
+        repo = "/".join(item["repository_url"].rsplit("/", 2)[-2:])
+        repos.setdefault(repo, []).append(item)
+    return repos
 
 
-def render_table(counts):
-    """Build the markdown table, highest contribution count first."""
-    if not counts:
-        return "_No issues or pull requests found._"
+def rank(repos):
+    """Return (repo, prs) pairs, most merged pull requests first."""
+    return sorted(repos.items(), key=lambda kv: (-len(kv[1]), kv[0].lower()))
 
-    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0].lower()))
+
+def escape(text):
+    """Escape characters that would break a markdown link in a table cell."""
+    return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", text)
+
+
+def render_table(repos):
+    """Build the markdown table, most merged pull requests first."""
+    ranked = rank(repos)
+    total = sum(len(prs) for prs in repos.values())
     lines = [
-        "| Repo | Contributions |",
-        "|---|---:|",
+        f"**{total} merged pull requests** in other people's repos.",
+        "",
+        "| Repo | Merged | Latest |",
+        "|---|---:|---|",
     ]
-    for repo, count in ranked[:MAX_ROWS]:
+    for repo, prs in ranked[:MAX_ROWS]:
+        merged_url = (
+            f"https://github.com/{repo}/pulls?q=is%3Apr+is%3Amerged+author%3A{USERNAME}"
+        )
+        latest = prs[0]
         lines.append(
-            f"| [{repo}](https://github.com/{repo}) | {count} |"
+            f"| [{repo}](https://github.com/{repo}) "
+            f"| [{len(prs)}]({merged_url}) "
+            f"| [{escape(latest['title'])}]({latest['html_url']}) |"
         )
 
     if len(ranked) > MAX_ROWS:
-        remaining = len(ranked) - MAX_ROWS
-        lines.append(f"| _+{remaining} more_ | |")
+        lines.append(f"| _+{len(ranked) - MAX_ROWS} more_ | | |")
 
     return "\n".join(lines)
 
@@ -125,7 +136,8 @@ def splice_readme(table, total):
             f"Markers missing from README.md. Expected {MARKER_START} and {MARKER_END}."
         )
 
-    updated = pattern.sub(f"{MARKER_START}\n{table}\n{MARKER_END}", text)
+    # A function, so backslashes in PR titles are not read as regex escapes.
+    updated = pattern.sub(lambda _: f"{MARKER_START}\n{table}\n{MARKER_END}", text)
 
     if updated == text:
         print("README already up to date.")
@@ -138,19 +150,16 @@ def splice_readme(table, total):
 
 
 def main():
-    counts = tally_contributions()
-    if not counts:
+    repos = merged_prs()
+    if not repos:
         # Never overwrite a populated table with an empty result on a
         # transient API problem.
-        raise SystemExit("No contributions returned; leaving README untouched.")
+        raise SystemExit("No merged pull requests returned; leaving README untouched.")
 
-    print(f"{USERNAME}: {len(counts)} repositories with contributions")
-    for repo, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
-        print(f"  {count:3d}  {repo}")
+    for repo, prs in rank(repos):
+        print(f"  {len(prs):3d}  {repo}")
 
-    if splice_readme(render_table(counts), len(counts)):
-        sys.exit(0)
-    sys.exit(0)
+    splice_readme(render_table(repos), len(repos))
 
 
 if __name__ == "__main__":

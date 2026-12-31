@@ -144,23 +144,17 @@ def is_mine(commit):
 
 def commits_in_window(full_name, since):
     """Return this account's commits in the window, matched by author name."""
-    commits = request(
-        "/repos/%s/commits" % full_name,
-        {"since": since, "per_page": PER_PAGE},
-        tolerate=True,
-    )
+    commits = []
+    for page in range(1, MAX_PAGES + 1):
+        batch = request(
+            "/repos/%s/commits" % full_name,
+            {"since": since, "per_page": PER_PAGE, "page": page},
+            tolerate=True,
+        )
+        commits.extend(batch)
+        if len(batch) < PER_PAGE:
+            break
     return [c for c in commits if is_mine(c)]
-
-
-def commit_line_stats(full_name, sha):
-    """Return (additions, deletions) for one commit, or (0, 0) if unavailable."""
-    commit = request(
-        "/repos/%s/commits/%s" % (full_name, sha), tolerate=True
-    )
-    if not commit:
-        return 0, 0
-    stats = commit.get("stats") or {}
-    return int(stats.get("additions", 0)), int(stats.get("deletions", 0))
 
 
 def gather(days):
@@ -175,20 +169,11 @@ def gather(days):
         if not commits:
             continue
 
-        additions = 0
-        deletions = 0
-        for commit in commits:
-            add, dele = commit_line_stats(repo["full_name"], commit["sha"])
-            additions += add
-            deletions += dele
-
         results.append(
             {
                 "repo": repo["full_name"],
                 "private": repo["private"],
                 "commits": len(commits),
-                "additions": additions,
-                "deletions": deletions,
             }
         )
 
@@ -199,42 +184,27 @@ def gather(days):
 def render(results, since, days):
     """Build the markdown table."""
     total_commits = sum(r["commits"] for r in results)
-    total_add = sum(r["additions"] for r in results)
-    total_del = sum(r["deletions"] for r in results)
 
     lines = [
-        "**%d commits** - **+%s added** / **-%s removed** across public and "
-        "private repos in the last %d days (since %s)."
-        % (
-            total_commits,
-            "{:,}".format(total_add),
-            "{:,}".format(total_del),
-            days,
-            since[:10],
-        ),
+        "**%d commits** across public and private repos in the last %d days "
+        "(since %s)." % (total_commits, days, since[:10]),
         "",
-        "| Project | Commits | Lines |",
-        "|---|---:|---:|",
+        "| Project | Commits |",
+        "|---|---:|",
     ]
 
     for entry in results[:MAX_ROWS]:
         name = entry["repo"]
         label = name.split("/", 1)[1]
+        # Private repos 404 for visitors, so they are not linked.
         if entry["private"]:
-            label += " 🔒"
-        lines.append(
-            "| [%s](https://github.com/%s) | %d | +%s / -%s |"
-            % (
-                label,
-                name,
-                entry["commits"],
-                "{:,}".format(entry["additions"]),
-                "{:,}".format(entry["deletions"]),
-            )
-        )
+            cell = label + " 🔒"
+        else:
+            cell = "[%s](https://github.com/%s)" % (label, name)
+        lines.append("| %s | %d |" % (cell, entry["commits"]))
 
     if len(results) > MAX_ROWS:
-        lines.append("| _+%d more_ | | |" % (len(results) - MAX_ROWS))
+        lines.append("| _+%d more_ | |" % (len(results) - MAX_ROWS))
 
     return "\n".join(lines)
 
@@ -286,20 +256,15 @@ def main():
     if not results:
         # A quiet week is normal. Keep the last known table rather than
         # replacing a real snapshot with an empty one.
-        raise SystemExit("No commits since %s; leaving README untouched." % since)
+        # Exit cleanly so the workflow still commits the merged-PR table.
+        print("No commits since %s; leaving the table untouched." % since)
+        return
 
     print("%s: %d active repositories since %s" % (USERNAME, len(results), since))
     for entry in results:
         lock = " (private)" if entry["private"] else ""
         print(
-            "  %4d commits  +%-9s -%-9s %s%s"
-            % (
-                entry["commits"],
-                "{:,}".format(entry["additions"]),
-                "{:,}".format(entry["deletions"]),
-                entry["repo"],
-                lock,
-            )
+            "  %4d commits  %s%s" % (entry["commits"], entry["repo"], lock)
         )
 
     changed = splice_readme(render(results, since, args.days))

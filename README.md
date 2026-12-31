@@ -1,10 +1,10 @@
-<a href="https://tyroon.dev"><img src="assets/hero.jpg" width="100%" alt="Tyroon's 3D character walking in a circle, with five fading earlier versions of him behind"></a>
+<a href="https://tyroon.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Tyroon. Tesfaalem Nahom, Forward Deployed Software Engineer. His 3D character holds a phone."></picture></a>
 
 I'm Tyroon. I do cool shit from Nairobi: game mods, 3D tools, hand-tracked music, and Linux on a tablet nobody was using.
 
 Right now I'm building **[Procureline](https://procureline.app)**, an ERP SaaS, and learning Rust and Go.
 
-That's me up there, walking around **[my 3D portfolio](https://tyroon.dev)**. Also on [X](https://x.com/0tyroon) and [email](mailto:iamtyroon@gmail.com).
+**[Walk around my 3D portfolio](https://tyroon.dev)**, or find me on [X](https://x.com/0tyroon) and [email](mailto:iamtyroon@gmail.com).
 
 ## Things I've made
 
@@ -13,6 +13,7 @@ That's me up there, walking around **[my 3D portfolio](https://tyroon.dev)**. Al
 <a href="https://github.com/iamtyroon/vc-mod-options"><img src="assets/vc.jpg" width="37%" alt="VC Mod Options: the nitro settings page"></a>
 <a href="https://github.com/iamtyroon/songle"><img src="assets/songle.jpg" width="37%" alt="Songle: a song snippet with a play button and a search box"></a>
 <a href="https://github.com/iamtyroon/poseify"><img src="assets/poseify.jpg" width="61.5%" alt="Poseify: two 3D figures in a mid-air sword fight, inside the editor"></a>
+<a href="https://tyroon.dev"><img src="assets/portfolio.jpg" width="99%" alt="My 3D portfolio: my character walking, with five fading earlier versions of him behind"></a>
 </p>
 
 - **[Linux on a Galaxy Tab](https://github.com/iamtyroon/sm-t225n-linux)**: Android swapped for postmarketOS, with my own touch interface.
@@ -29,6 +30,15 @@ That's me up there, walking around **[my 3D portfolio](https://tyroon.dev)**. Al
 **Code:** TypeScript, Python, C, C#, Lua<br>
 **Web:** React, Next.js, Three.js, Tailwind, Node.js, Postgres, Supabase, Firebase<br>
 **Games and visuals:** Unity, Godot, Blender, TouchDesigner, OpenCV
+
+## By the numbers
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="49.5%" alt="Past-year contributions, merged PRs, stars and public projects"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" width="49.5%" alt="Languages I use, by bytes of code in my public repos"></picture>
+</p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="A snake eating my last year of contributions"></picture>
 
 ## This week
 

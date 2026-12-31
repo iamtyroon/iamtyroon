@@ -1,33 +1,25 @@
-<a href="https://tyroon.dev"><img src="https://tyroon.dev/head/share.png" alt="Tyroon in big letters, next to his 3D character on the phone. Tesfaalem Nahom, Forward Deployed Software Engineer."></a>
+<a href="https://tyroon.dev"><img src="assets/hero.jpg" width="100%" alt="Tyroon's 3D character walking in a circle, with five fading earlier versions of him behind"></a>
 
-# Hey, I'm Tyroon
-
-I do cool shit from Nairobi: game mods, 3D tools, hand-tracked music, and Linux on a tablet nobody was using.
+I'm Tyroon. I do cool shit from Nairobi: game mods, 3D tools, hand-tracked music, and Linux on a tablet nobody was using.
 
 Right now I'm building **[Procureline](https://procureline.app)**, an ERP SaaS, and learning Rust and Go.
 
-**[See my 3D portfolio](https://tyroon.dev)** · [X](https://x.com/0tyroon) · [Email](mailto:iamtyroon@gmail.com)
+That's me up there, walking around **[my 3D portfolio](https://tyroon.dev)**. Also on [X](https://x.com/0tyroon) and [email](mailto:iamtyroon@gmail.com).
 
 ## Things I've made
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/iamtyroon/sm-t225n-linux"><img src="https://raw.githubusercontent.com/iamtyroon/sm-t225n-linux/HEAD/docs/images/home.jpg" alt="Home screen of the Linux tablet, with a clock, calendar and app icons"></a>
-<br><b><a href="https://github.com/iamtyroon/sm-t225n-linux">Linux on a Galaxy Tab A7 Lite</a></b><br>
-Android swapped for postmarketOS, with my own touch interface on top.
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/iamtyroon/vc-mod-options"><img src="https://raw.githubusercontent.com/iamtyroon/vc-mod-options/HEAD/preview.png" alt="Preview of the Vice City Mod Options page, showing nitro settings"></a>
-<br><b><a href="https://github.com/iamtyroon/vc-mod-options">VC Mod Options</a></b><br>
-A mod settings page inside GTA Vice City's own pause menu.
-</td>
-</tr>
-</table>
+<p>
+<a href="https://github.com/iamtyroon/sm-t225n-linux"><img src="assets/tablet.jpg" width="61.5%" alt="Linux on a Galaxy Tab: the home screen, with a clock, calendar and app icons"></a>
+<a href="https://github.com/iamtyroon/vc-mod-options"><img src="assets/vc.jpg" width="37%" alt="VC Mod Options: the nitro settings page"></a>
+<a href="https://github.com/iamtyroon/songle"><img src="assets/songle.jpg" width="37%" alt="Songle: a song snippet with a play button and a search box"></a>
+<a href="https://github.com/iamtyroon/poseify"><img src="assets/poseify.jpg" width="61.5%" alt="Poseify: two 3D figures in a mid-air sword fight, inside the editor"></a>
+</p>
 
+- **[Linux on a Galaxy Tab](https://github.com/iamtyroon/sm-t225n-linux)**: Android swapped for postmarketOS, with my own touch interface.
+- **[VC Mod Options](https://github.com/iamtyroon/vc-mod-options)**: a mod settings page inside GTA Vice City's own pause menu.
+- **[Songle](https://github.com/iamtyroon/songle)**: hear one second of a song, name it before the day ends.
 - **[Poseify](https://github.com/iamtyroon/poseify)**: free 3D pose reference for artists, in the browser. **[Try it](https://iamtyroon.github.io/poseify/)**
 - **[AirStem](https://github.com/iamtyroon/airstem)**: mix a song's stems with your fingers, using hand tracking and TouchDesigner.
-- **[Songle](https://github.com/iamtyroon/songle)**: a daily game where you name the song from a one-second snippet.
 - **[Astroneer Mod Options](https://github.com/iamtyroon/astroneer-mod-options)**: change mod settings in-game instead of digging through files.
 - **[Agent Setup](https://github.com/iamtyroon/agent-setup)**: one installer for my Claude Code, Codex, OpenCode and Antigravity setup.
 - **[CommitCard](https://github.com/iamtyroon/commitcard)**: turns your commits into an image you can post. **[Try it](https://commitcard-gray.vercel.app)**

@@ -41,7 +41,7 @@ A mod settings page inside GTA Vice City's own pause menu.
 ## This week
 
 <!-- ACTIVE:START -->
-**250 commits** across public and private repos in the last 7 days (since 2026-12-24).
+**251 commits** across public and private repos in the last 7 days (since 2026-12-24).
 
 | Project | Commits |
 |---|---:|
@@ -51,7 +51,7 @@ A mod settings page inside GTA Vice City's own pause menu.
 | [poseify](https://github.com/iamtyroon/poseify) | 29 |
 | [BloodLust](https://github.com/iamtyroon/BloodLust) | 4 |
 | [register](https://github.com/iamtyroon/register) | 4 |
-| _+8 more_ | |
+| _+9 more_ | |
 <!-- ACTIVE:END -->
 
 ## Merged PRs

@@ -171,7 +171,6 @@ def snake_svg(theme, cells, total):
         f".c{{animation:{seconds:.1f}s linear infinite}}"
         f".s{{offset-path:path('{path}');offset-rotate:0deg;offset-distance:0%;animation:go {seconds:.1f}s linear infinite both}}"
         "@keyframes go{to{offset-distance:100%}}"
-        "@media(prefers-reduced-motion:reduce){.c{animation:none}.s{display:none}}"
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '

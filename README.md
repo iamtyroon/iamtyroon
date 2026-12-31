@@ -43,13 +43,13 @@ Right now I'm building **[Procureline](https://procureline.app)**, an ERP SaaS, 
 ## This week
 
 <!-- ACTIVE:START -->
-**251 commits** across public and private repos in the last 7 days (since 2026-12-24).
+**249 commits** across public and private repos in the last 7 days (since 2026-12-24).
 
 | Project | Commits |
 |---|---:|
-| Procureline 🔒 | 118 |
+| Procureline 🔒 | 116 |
 | [sm-t225n-linux](https://github.com/iamtyroon/sm-t225n-linux) | 50 |
-| tyroon-portfolio 🔒 | 32 |
+| tyroon-portfolio 🔒 | 30 |
 | [poseify](https://github.com/iamtyroon/poseify) | 29 |
 | [BloodLust](https://github.com/iamtyroon/BloodLust) | 4 |
 | [register](https://github.com/iamtyroon/register) | 4 |
